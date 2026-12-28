@@ -7,6 +7,8 @@ spec:
   selector:
     matchLabels:
       app: second-app
+    # matchExpressions:
+    #   - {key: app, operator: In, values: [second-app]}
   template:
     metadata:
       labels:
@@ -15,3 +17,9 @@ spec:
       containers:
         - name: second-node
           image: ayurak/kube-firstapp
+          livenessProbe: 
+            httpGet: 
+              path: /
+              port: 8080
+            periodSeconds: 10
+            initialDelaySeconds: 5
