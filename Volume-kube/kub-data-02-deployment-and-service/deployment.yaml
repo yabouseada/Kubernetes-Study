@@ -1,7 +1,7 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: story-deployment
+  name: story-deployment 
 spec: 
   replicas: 1
   selector:
@@ -14,4 +14,4 @@ spec:
     spec:
       containers:
         - name: story
-          image: academind/kub-data-demo
+          image: ayurak/kub-data-demo 
